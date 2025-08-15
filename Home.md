@@ -36,3 +36,6 @@ In this course, we will cover these topics:
 7.  Analog-to-Digital Converter
 
 Also, instead of just understanding these topics, we will **design the logic of a smart LED device**. In terms of **Hardware**, I use the Nucleo-L412KB board, but you can use any other type of STM32 board without much difficulty. Also, we need to have a pair of LEDs and a button.
+
+# Table of Contents
+### [CH0 - Software Installation and Documents Explained](https://github.com/Steppeschool/STM32-Course-for-beginners/wiki/CH0-%E2%80%90-Software-Installations-and-Docuements-Explanation)
