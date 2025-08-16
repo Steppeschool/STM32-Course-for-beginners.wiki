@@ -1,0 +1,2 @@
+- 📧 Contact: [contact@steppeschool.com)  
+- 🎓 Course: [SteppeSchool STM32 Programming Course](https://www.steppeschool.com/courses/stm32-programming-course)
