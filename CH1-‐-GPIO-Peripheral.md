@@ -133,7 +133,7 @@ HAL_GPIO_WritePin(LED1_CONTROL_GPIO_Port, LED1_CONTROL_Pin, GPIO_PIN_SET);
 Finally, we write this code within a **while(1)** loop. **Pay attention that we wrote this code between */\* USER CODE BEGIN \...* and */\* USER
 CODE END \...* comments. These comments are \"guards\" that keep the code from erasing when updating the STM32CubeMX (.IOC) file. Next time, when we update the microcontroller configuration using the IOC file, the software will regenerate all files and erase code written outside the comments. Therefore, writing our code between these \"guard\" comments is super important.**
 
-## GPIO Programming, CMSIS Library
+## Binary System and Bitwise Operations
 
 In the previous section, we covered in detail how to program the GPIO peripheral using the CubeMX software. It was easy to work with the STM32CubeMX software because it handles all the tedious tasks. However, the less effort we put into programming, the shallower our understanding becomes. Therefore, we will work with the GPIO peripheral using only the CMSIS library. But before that, I would like to cover some fundamental topics to make the transition to complex stuff smoother.
 
@@ -241,8 +241,9 @@ In embedded system programming, we apply bitwise operations to work on a bit lev
 
     ```C 0b11000101 << 2 = 0b00010100;```
 
-### Registers
+## GPIO Programming, CMSIS Library
 
+### Registers
 After covering fundamental embedded C topics, let's turn to how we can program the microcontroller at the low level. And first and foremost, we need to understand the concept of a register. The register is a fundamental concept in microcontrollers. It is a piece of memory with a specific address. By manipulating the bits of the registers, we configure the parameters of the peripherals. In other words, we control how the microcontroller operates. We can find the address of the registers and their description in the reference manual. Let's consider a real example when we control the mode of the pins using the MODER register (page 267 of the reference manual). There are two bits dedicated to each pin, as shown in the Figure below.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292089/moder_register_ohue76.png" alt="MODER Register" width="500">
@@ -260,7 +261,7 @@ From a programming point of view, GPIOA is a struct that embodies all GPIO regis
 When working with the registers, we have to change specific bits' values without affecting others. We can accomplish this by using **bitwise operations**. Let's consider the MODER register to configure **PA9 and PA10** as output pins. For that purpose, we need to write '0101' to bits 21-18 of
 the MODER register. At the same time, we must not touch other bits. We divide this problem into two sub-problems: resetting these bits (writing' 0000' to bits 21-18) and then setting bits 20 and 18.
 
-**Resetting bits**
+#### Resetting bits
 
 If we perform an AND bitwise operation between 0 and X (a variable that can be either 0 or 1), the output is 0: 0 & X = 0. However, if we perform the AND operator between 1 and X, we retain the value of X: 1 & X = X. We can use this feature of the AND bitwise operator to reset only specific
 bits of the register. Let's denote the value of the register as a variable with 32 bits: register = 0bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. Then we can perform the following AND bitwise operation to reset bits 18-21:
@@ -286,7 +287,7 @@ In general, to reset n's bit of the register, we do the following operation:
 ```c
     register = register & ~(1 << n);
 ```
-**Setting bits**
+#### Setting bits
 We use OR bitwise operation to set specific bits:1|x = 1, 0|x =x. No matter what value x is, OR bitwise operations with one will turn x into 1. Meanwhile, OR bitwise operations with zero will keep the value of x. Using these characteristics, we set bits 18 and 20: 
 ```c
     register = 0b00000000000101000000000000000000 | 
@@ -383,7 +384,8 @@ LED2_CONTROL_GPIO_Port -> BSRR |= 0x01 << LED2_CONTROL_Pin_Pos;
 }
 ```
 
-Please keep in mind that we used macros when writing code. We defined them within *main.h* file:
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_port_pin_defines_y0im3t.png" alt="MODER Register" width="500">
+Just to let you know, we used macros when writing code. We defined them within *main.h* file:
+
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_port_pin_defines_y0im3t.png" alt="Gpio Port defines within main.h" width="500">
 
 
