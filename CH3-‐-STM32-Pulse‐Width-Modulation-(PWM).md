@@ -23,7 +23,7 @@ to execute code periodically and generate digital signals. Let me present the fu
 1.  **The Operating frequency** of the timer is the number of ticks it does per second.
 
 2.  **Prescaler** is required to adjust the operating frequency of the timer:
-    $operating\; frequency = \frac{Clock\; frequency}{prescaler + 1}$
+    $operating\; frequency = \frac{Clock-frequency}{prescaler + 1}$
 
 3.  **Counter** of the timer is a value that tracks the ticks of the Timer. It is incremented based on the frequency of the timer. For
     example, a 1 MHz frequency timer increments the counter million times per second. From a software point of view, the counter is a
@@ -49,7 +49,7 @@ To enable Timer 1, we choose the internal clock as the clock source of the timer
 
 <em>Enabling Timer, setting 1 kHz frequency</em>
 
-Then, we can generate the code by saving the IOC file. Eventually, we enable the timer using $HAL\_TIM\_Base\_Start();$ function. As an argument, we provide a struct variable. We can write this line at the end of the $MX\_TIM1\_Init$ function.
+Then, we can generate the code by saving the IOC file. Eventually, we enable the timer using the HAL_TIM_Base_Start() function. As an argument, we provide a struct variable. We can write this line at the end of the MX_TIM1_Init function.
 
 ```c
 HAL_TIM_Base_Start(&htim1);
@@ -110,20 +110,23 @@ The Timer peripheral plays a central role in generating a PWM signal. Please tak
 
 We can control the PWM signal's frequency by manipulating the auto-reload value. CCRx allows us to tune the duty cycle:
 
-$duty \; cycle = 100\% \times \frac{CCRx}{auto-reload + 1}\\ \\
-PWM\; frequency = \frac{Timer \; frequency}{auto-reload + 1}$
+$duty-cycle = 100 \frac{CCRx}{auto-reload + 1}$
+
+$PWM-frequency = \frac{Timer-frequency}{auto-reload + 1}$
 
 ## PWM, STM32CubeMx
 
-Next, we need to generate a PWM signal using STM32CubeMX. First, we change the pin configuration of PA9 and PA10 to $TIM1\_CH2$ and $TIM1\_CH3$, respectively, as shown in Figure [33](#fig:pwm_pin_configuration){reference-type="ref" reference="fig:pwm_pin_configuration"}.
+Next, we need to generate a PWM signal using STM32CubeMX. First, we change the pin configuration of PA9 and PA10 to TIM1_CH2 and TIM1_CH3, respectively, as shown in the figure below. 
 
-![PWM pin configuraiton](figures/stm32 pwm pin configuration.png){#fig:pwm_pin_configuration width="70%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292093/stm32_pwm_pin_configuration_bwgmxq.png" alt="PWM STM32 Pin configuraiton, Timer" width="700">
+
+<em>PWM STM32 Pin configuraiton</em>
 
 Then, we enable Channel 2 and Channel 3 of TIM1. We also set the Prescaler to 31 to obtain 1 MHz frequency. Finally, we set the auto-reload (counter period) to 999 to achieve a 1 kHz PWM signal. Afterwards, we can generate the code.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pwm_configuration_timer_boxp0c.png" alt="PWM configuraiton, Timer" width="700">
 
-<em>PWM configuraiton, Timer</em
+<em>PWM configuraiton, Timer</em>
 
 Within our code, start PWM in channels 2 and 3:
 
@@ -155,7 +158,7 @@ PWM.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292094/timer_block_diagram_knhfng.png" alt="STM32 Timer block diagram" width="700">
 
-<em>STM32 Timer block diagram</em
+<em>STM32 Timer block diagram</em>
 
 In our case, we need to configure channels 2 and 3 of Timer 1 as output channels.
 
@@ -208,7 +211,7 @@ LED2_CONTROL_GPIO_Port ->MODER |=  (0x2 << LED2_CONTROL_Pin_Pos2);
 
 LED1_CONTROL_GPIO_Port ->MODER &=  ~(0X3 << LED1_CONTROL_Pin_Pos2); 
 LED1_CONTROL_GPIO_Port ->MODER |= (0x2 << LED1_CONTROL_Pin_Pos2);
-:::
+```
 
 When we decide to use pins for peripherals other than GPIO, it is necessary to configure these pins in the alternate function mode. In addition, merely selecting the alternate function is insufficient. We have to specify which alternate function we want to use. Please take a look at the datasheet (page 63) to identify the alternate functions of each pin. For the PWM signal, alternate function 1 is for connecting PA9 and PA10 to TIM1_CH2 and TIM1_CH3, respectively.
 
