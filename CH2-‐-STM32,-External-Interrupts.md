@@ -106,7 +106,7 @@ We work with SYSCFG EXTICR registers, to be specific with EXTICR2, to connect PB
 In this register, there are three bits to select the input for each line. We need to write '001' to choose Port B (because of PB7):
 
 ```c
-SYSCFG -> EXTICR[1] & =  (0x7 << 12); 
+SYSCFG -> EXTICR[1] & = ~(0x7 << 12); 
 SYSCFG -> EXTICR[1] |= (0x1 << 12);
 ```
 
@@ -135,7 +135,7 @@ We create a function within main.c and write all the lines. Also, we enable the 
 void external_it_init()
 {
     RCC -> APB2ENR |= 0x1; 
-    SYSCFG -> EXTICR[1] &=  (0x7 << 12);
+    SYSCFG -> EXTICR[1] &=  ~(0x7 << 12);
     SYSCFG -> EXTICR[1] |= (0x1 << 12);
 
     EXTI -> IMR1 |= 1 << BUTTON_Pin_Pos; 
