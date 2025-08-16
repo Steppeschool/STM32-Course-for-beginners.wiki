@@ -20,6 +20,8 @@ up, connecting either a pull-down or pull-up resistor to the button lets us iden
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pull_up_pull_down_mdf7es.png" alt="Pull-down and Pull-up resistors" width="700">
 
+<em>Pull-up and Pull-down resistors</em>
+
 It is also worth mentioning that Modern Microcontrollers already have internal pull-up and pull-down resistors. We can connect them by writing
 code instead of integrating them into the Hardware. We will see later how to do this.
 
@@ -41,9 +43,13 @@ PA10. Attach 40-70 Ohm resistors in series to the LEDs to limit the current. We 
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/GPIO_configuration_simple_qxsxkw.png" alt="Hardware Configuration" width="700">
 
+<em>Hardware Configuration</em>
+
 The microcontroller cannot provide enough current to drive several LEDs. Although it is purely optional, you can use transistors, as shown in the
 Figure below:
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/GPIO_configuration_transistors_emp4gc.png" alt="Hardware Configuration with transistors" width="700">
+
+<em>Hardware Configuration with transistors</em>
 
 ## GPIO HAL programming
 
@@ -56,9 +62,14 @@ When we launch STM32CubeIDE, it will ask for a workspace. Workspace is a folder 
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292097/workspace_browse_taiqtd.png" alt="STM32CubeIDE workspace" width="700">
 
+<em>STM32CubeIde workspace</em>
+
 Next, we need to create a new STM32 Project. At this step, we select the microcontroller or the board we are willing to program.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292093/target_selector_fs7hph.png" alt="STM32CubeIDE workspace" width="700">
+
+<em>Hardware STM32CUbeIde Workspace</em>
+
 
 ### STM32CubeMX Graphical Tool
 
@@ -67,6 +78,8 @@ peripherals without writing any code. The figure below shows the typical view o
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/cubemx_software_jmyae7.png" alt="STM32CubeMx SOftware" width="700">
 
+<em>STM32CubeMx Graphical Tool</em>
+
 ### Configuring GPIO output and input pins
 
 As aforementioned, we use **PA9** and **PA10** to control the LEDs. We have to specify the mode of these pins. Orient the mouse cursor on top of
@@ -74,13 +87,20 @@ those pins and press the mouse's left button. Choose GPIO Output mode:
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_output_leuv0h.png" alt="STM32CubeMx GPIO Output" width="700">
 
+<em>STM32CubeMx GPIO Output</em>
+
+
 We can also enter the user label for those pins by pressing the mouse's right button. We will use these labels later when we write code.
 
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_user_label_kx0pg9.png" alt="STM32CubeMx GPIO Output" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_user_label_kx0pg9.png" alt="STM32CubeMx User Label" width="700">
+
+<em>STM32CubeMx User Label</em>
 
 We need to configure **PB7** likewise, but instead of GPIO Output, we have to choose GPIO Input mode. Also, it is necessary to connect a Pull-up resistor to the button. We can do this by configuring the GPIO pin within the CubeMx software. Within System Core -\> GPIO, there will be a list of GPIO pins. Within this list, choose PB7 and connect the pull-up resistor.
 
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pull_up_cubemx_x2e67c.png" alt="STM32CubeMx GPIO Output" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pull_up_cubemx_x2e67c.png" alt="STM32CubeMx Pull-up and pull-down resistors" width="700">
+
+<em>STM32CubeMx Pull-up and pull-down resistors</em>
 
 Finally, we save the file by **pressing CTRL S**, and the program asks to generate code. Press 'Yes'.
 
@@ -115,7 +135,7 @@ It returns the status of the pin: GPIO_PIN_RESET or GPIO_PIN_SET
 */
 ```
 
-Using these two functions, we can write code to control the LEDs using the button. Please pay attention that we used the user labels defined
+Using these two functions, we can write code to control the LEDs using the button. Please keep in mind that we used the user labels defined
 within the CubeMx software. You can check ***main.h*** for the user labels.
 
 ```C
@@ -151,12 +171,24 @@ binary numbers conquered the digital world. Let me provide some of them:
 4.  **Noise robust.** Even if there is some noise in a system, it is not difficult to distinguish 0 and 1.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292084/electric_relay_zyeplo.jpg" alt="Relay" width="500">
+
+<em>Old Relay</em>
+
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292094/transistor_ll71va.jpg" alt="First Transistor" width="500">
+
+<em>STM32CubeMx First transistor</em>
+
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292095/transistor_billion_imlubt.jpg" alt="Billions of transistors" width="500">
+
+<em>Billions of transistors</em>
+
+<em>STM32CubeMx Pull-up and pull-down resistors</em>
 
 In 1938 Claude Shannon published a master thesis work that, in retrospect, we consider one of the most influential master thesis works. In this manuscript, he demonstrated that arranging the switches in a specific manner enables the construction of a machine capable of performing addition operations. In other words, designing a computing machine based on binary numbers is technically feasible. This manuscript was the birth of digital circuit design.
 
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292084/claude_last_page_adfm9o.png" alt="Relay" width="500">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292084/claude_last_page_adfm9o.png" alt="Claude Shannon Master thesis" width="500">
+
+<em>Claude Shannon Master thesis</em>
 
 We call one binary digit a bit, and a collection of 8 bits is called a byte. When converting from binary to decimal, we multiply every digit by base two
 raised to the respective power depending on the digit's position. Then we sum up all the results:
@@ -211,6 +243,9 @@ which defines alternative data types with a fixed size. Also, the name of a data
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292093/stdint_data_types_nhth69.png" alt="Stdint Library" width="500">
 
+<em>stdint library</em>
+
+
 ### Bitwise operations
 
 In embedded system programming, we apply bitwise operations to work on a bit level.
@@ -223,23 +258,33 @@ In embedded system programming, we apply bitwise operations to work on a bit lev
 
 2.  **OR bitwise operator:** applying OR logic operator. We use | to denote OR bitwise operator:
 
-    ```C  0b11000101 | 0b10101100 = 0b11101101;```
+    ```C  
+       0b11000101 | 0b10101100 = 0b11101101;
+    ```
 
 3.  **ONE's complement bitwise operator:** inverting every bit. We use ~ to denote ONE's complement bitwise operator in C:
 
-    ```C  ~(0b11000101) = 0b00111010; ```
+    ```C 
+    ~(0b11000101) = 0b00111010; 
+    ```
 
 4.  **XOR bitwise operator:** applying XOR logic operator. We use ^ to denote XOR bitwise operator in C:
 
-    ```C 0b11000101 ^ 0b10101100 = 0b01101001;``` 
+    ```C 
+    0b11000101 ^ 0b10101100 = 0b01101001;
+    ``` 
 
 5.  **RIGHT shift bitwise operator:** shifting bits to the right. We use >> to denote the Right shift bitwise operator in C:
 
-    ```C 0b11000101 >> 2 = 0b00110001; ```
+    ```C 
+    0b11000101 >> 2 = 0b00110001;
+    ```
 
 6.  **LEFT shift bitwise operator:** shifting bits to the left. We use << to denote the Left shift bitwise operator in C:
 
-    ```C 0b11000101 << 2 = 0b00010100;```
+    ```C 
+    0b11000101 << 2 = 0b00010100;
+    ```
 
 ## GPIO Programming, CMSIS Library
 
@@ -247,6 +292,9 @@ In embedded system programming, we apply bitwise operations to work on a bit lev
 After covering fundamental embedded C topics, let's turn to how we can program the microcontroller at the low level. And first and foremost, we need to understand the concept of a register. The register is a fundamental concept in microcontrollers. It is a piece of memory with a specific address. By manipulating the bits of the registers, we configure the parameters of the peripherals. In other words, we control how the microcontroller operates. We can find the address of the registers and their description in the reference manual. Let's consider a real example when we control the mode of the pins using the MODER register (page 267 of the reference manual). There are two bits dedicated to each pin, as shown in the Figure below.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292089/moder_register_ohue76.png" alt="MODER Register" width="500">
+
+<em>MODER Register</em>
+
 
 If we reset both bits of the corresponding pin, we configure it in input mode. Setting '01' allows us to get output mode. '10' and '11' lead to alternate function and analog modes, respectively. When it comes to writing code, it is inconvenient and error-prone to identify the address of the registers manually. Therefore, we use the **Common Microcontroller Software Interface Standard (CMSIS)** library. It provides us with user-friendly macros and structs. For example, if we decide to set a specific value to the MODER register of PORTA, we can write the following line:
 
@@ -311,7 +359,7 @@ To set  n's bit of the register, we do this operation:
 ```
 
 
-###  Congfiguring Pins using the CMSIS library and Controlling them
+###  Configuring Pins using the CMSIS library and Controlling them
 Finally, we are ready to program the GPIO Peripheral using only the CMSIS library.
 1. First we configure PA9 and PA10 as GPIO output pins:
     ```c
@@ -387,5 +435,8 @@ LED2_CONTROL_GPIO_Port -> BSRR |= 0x01 << LED2_CONTROL_Pin_Pos;
 Just to let you know, we used macros when writing code. We defined them within *main.h* file:
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_port_pin_defines_y0im3t.png" alt="Gpio Port defines within main.h" width="500">
+
+<em>GPIO PIN defines within main.h</em>
+
 
 
