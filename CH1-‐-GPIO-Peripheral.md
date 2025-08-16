@@ -66,3 +66,71 @@ You will find the **IOC** file within the project folder when you create the pro
 peripherals without writing any code. The figure below shows the typical view of this software. On the left side, there is a list of categories of peripherals. In the center, we find the graphical view of the microcontroller. We can configure the pins by just pressing them.
 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/cubemx_software_jmyae7.png" alt="STM32CubeMx SOftware" width="700">
+
+### Configuring GPIO output and input pins
+
+As aforementioned, we use **PA9** and **PA10** to control the LEDs. We have to specify the mode of these pins. Orient the mouse cursor on top of
+those pins and press the mouse's left button. Choose GPIO Output mode:
+
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_output_leuv0h.png" alt="STM32CubeMx GPIO Output" width="700">
+
+We can also enter the user label for those pins by pressing the mouse's right button. We will use these labels later when we write code.
+
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292086/gpio_user_label_kx0pg9.png" alt="STM32CubeMx GPIO Output" width="700">
+
+We need to configure **PB7** likewise, but instead of GPIO Output, we have to choose GPIO Input mode. Also, it is necessary to connect a Pull-up resistor to the button. We can do this by configuring the GPIO pin within the CubeMx software. Within System Core -\> GPIO, there will be a list of GPIO pins. Within this list, choose PB7 and connect the pull-up resistor.
+
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pull_up_cubemx_x2e67c.png" alt="STM32CubeMx GPIO Output" width="700">
+
+
+Finally, we save the file by **pressing CTRL S**, and the program asks to generate code. Press 'Yes'.
+
+### Controlling the LEDs using the Button
+
+After the code generation completion, let's look at the main function within **main.c** source file. We can notice the configuration functions
+that are generated automatically by the software. In the end, we have an endless **while(1)** loop. If you want to run code continuously, you can
+write it within this loop.
+
+The next step is to write code to control the LEDs.
+
+Writing to the GPIO Pin:
+
+```C
+// We use HAL_GPIO_WritePin function to control the state of the pin:
+HAL_GPIO_WritePin(GPIO_TypeDef\* GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState); 
+/* It has three arguments: 
+1. GPIOx - Port (GPIOA, GPIOB, GPIOC, etc.) 
+2. GPIO_Pin - Pin(GPIO_PIN_0, GPIO_PIN_1, etc) 
+3. PinState - Pin state (GPIO_PIN_RESET or GPIO_PIN_SET) */
+```
+
+Reading the GPIO Pin:
+
+```C
+// We use HAL_GPIO_ReadPin function to control the state of the pin:
+HAL_GPIO_ReadPin(GPIO_TypeDef\* GPIOx, uint16_t GPIO_Pin); 
+/* It has two arguments: 
+1. GPIOx - Port (GPIOA, GPIOB, GPIOC, etc.) 
+2. GPIO_Pin - Pin(GPIO_PIN_0, GPIO_PIN_1, etc) 
+It returns the status of the pin: GPIO_PIN_RESET or GPIO_PIN_SET 
+*/
+```
+
+Using these two functions, we can write code to control the LEDs using the button. Please pay attention that we used the user labels defined
+within the CubeMx software. You can check ***main.h*** for the user labels.
+
+```C
+if(HAL_GPIO_ReadPin(BUTTON_GPIO_Port, BUTTON_Pin))
+{
+HAL_GPIO_WritePin(LED2_CONTROL_GPIO_Port, LED2_CONTROL_Pin, GPIO_PIN_RESET); 
+HAL_GPIO_WritePin(LED1_CONTROL_GPIO_Port, LED1_CONTROL_Pin, GPIO_PIN_RESET);
+} else
+{
+HAL_GPIO_WritePin(LED2_CONTROL_GPIO_Port, LED2_CONTROL_Pin, GPIO_PIN_SET); 
+HAL_GPIO_WritePin(LED1_CONTROL_GPIO_Port, LED1_CONTROL_Pin, GPIO_PIN_SET);
+}
+```
+
+Finally, we write this code within a **while(1)** loop. **Pay attention that we wrote this code between */\* USER CODE BEGIN \...* and */\* USER
+CODE END \...* comments. These comments are \"guards\" that keep the code from erasing when updating the STM32CubeMX (.IOC) file. Next time, when we update the microcontroller configuration using the IOC file, the software will regenerate all files and erase code written outside the comments. Therefore, writing our code between these \"guard\" comments is super important.**
+
