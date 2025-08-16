@@ -14,45 +14,55 @@ However, this approach is inefficient because we continuously check the state of
 
 PC = PC + 1
 
-However, if an interrupt gets triggered, the processor will load a new specific value to the PC, and the stack memory will keep the current value of the PC. Because of it, the CPU will jump to a new instruction. In other words, it will jump to a function that we call Interrupt Service Routine (ISR) or Interrupt Handler function, dedicated explicitly for the triggered interrupt. After executing this function, an old value of PC stored in the memory will be loaded back, which means that the processor will resume the execution of the code where it stopped last time. You can refer to the Figure below, which illustrates the working principle of the interrupts.
+However, if an interrupt gets triggered, the processor will load a new specific value to the PC, and the stack memory will keep the current value of the PC. Because of it, the CPU will jump to a new instruction. In other words, it will jump to a function that we call Interrupt Service Routine (ISR) or Interrupt Handler function, dedicated explicitly for the triggered interrupt. After executing this function, the old value of PC stored in the memory will be loaded back, which means that the processor will resume the execution of the code where it stopped last time. You can refer to the Figure below, which illustrates the working principle of the interrupts.
 
-![Interrupt's working
-principle](figures/interrupt_illustration.png){#fig:interrupt_illustration
-width="100%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292089/interrupt_illustration_dl1gjt.png" alt="Interrupt Illustration" width="700">
 
-In this section, we will work with **External Interrupts**, which primary purpose is to detect the change in the state of external pins. We will program using STM32CubeMX and CMSIS library and cover fundamental topics related to Interrupts.
+<em>Interrupt Illustration</em>
 
-All ARM-based microcontrollers possess a **Nested Vector Interrupt Controller (NVIC)** peripheral. It defines the address (PC value) of Interrupt Handler Functions (vectors) of interrupts. In addition, this peripheral comprises registers to enable/disable and sets a priority of different interrupts.
+
+In this section, we will work with **External Interrupts**, whose primary purpose is to detect the change in the state of external pins. We will program using STM32CubeMX and the CMSIS library, covering fundamental topics related to Interrupts.
+
+All ARM-based microcontrollers possess a **Nested Vector Interrupt Controller (NVIC)** peripheral. It defines the address (PC value) of Interrupt Handler Functions (vectors) of interrupts. In addition, this peripheral comprises registers to enable/disable and set the priority of different interrupts.
 
 ### Extended Interrupts and events controller (EXTI)
 
 We will work on an interrupt responsible for detecting the change in the external pins' states, EXTI. This peripheral incorporates multiple lines (check page 328 of the reference manual), but lines 0-15 monitor the state of the external pins. We are interested in working with **PB7** (we connected the button to this line), which means dealing with EXTI7.
 
-![EXTI lines](figures/exti_lines.png){#fig:exti_lines width="50%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/exti_lines_vdcvp2.png" alt="EXTI Lines" width="400">
+
+<em>EXTI Lines</em>
 
 ## External Interrupts, STM32CubeMX and HAL API
 
 Finally, let's program External interrupts using the STM32CubeMX software. What we are trying to accomplish is that instead of continuously checking PB7, we will invoke Interrupts when the button is pressed or released (the state of the pin is changed). When this happens, we switch on or off the LEDs accordingly within the Interrupt Handler function. In other words, the microcontroller reacts when only the button is pressed or released.
 In the graphical tool, we have to change the mode of the Button pin to GPIO_EXTI7.
 
-![Changing the mode of PB7 to
-EXTI7](figures/exti_change_mode.png){#fig:exti_change_mode width="70%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/exti_change_mode_hi6h0f.png" alt="Changing PB7 Mode to EXTI Interrupt Line" width="400">
+
+<em>Changing PB7 Mode to EXTI Interrupt Line</em>
+
 
 Next, we have to enable the corresponding interrupt in the NVIC peripheral (EXTI lines 9-5):
 
-![Enabling EXTI 9-5 interrupts within NVIC](figures/nvic_enable_exti.png){#fig:nvic_enable_exti width="80%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292089/nvic_enable_exti_phweeh.png" alt="Enabling EXTI 9-5 interrupts within NVIC" width="400">
+
+<em>Enabling EXTI 9-5 interrupts within NVIC</em>
+
 
 Also, do not forget to connect a pull-up resistor and set the mode to External interrupt Mode with Rising/Falling edge trigger detection:
 
-![Connecting a pull-up resistor and detecting both falling/rising
-edges](figures/pin_pullup_rising_falling.png){#fig:pin_pullup_rising_falling
-width="100%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292090/pin_pullup_rising_falling_cy2zfk.png" alt="Connecting a pull-up resistor and detecting both falling/rising edges" width="400">
+
+<em>Connecting a pull-up resistor and detecting both falling/rising edges</em>
+
 
 After the code generation, check the stm32l4xx_it.c file. You will find the Interrupt Handler function. There is only one line within the function.
 
-![EXTI 9-5 line Interrupt handler
-function](figures/exti9_5_irqhandler.png){#fig:exti9_5_irqhandler
-width="70%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292085/exti9_5_irqhandler_nbpyje.png" alt="EXTI 9-5 line Interrupt handler
+function" width="400">
+
+<em>EXTI 9-5 line Interrupt handler function</em>
 
 Open the declaration of the function used in this line. Inside of it, you will find the HAL_GPIO_EXTI_Callback function.
 
@@ -77,20 +87,21 @@ more efficient than continuously checking the state of it within the while loop.
 
 ## External Interrupts Programming, CMSIS Library
 
-Next, let's do the same operation, but using the CMSIS library. First, we enable the clock of the SYSCFG peripheral. This peripheral is needed to
+Next, let's perform the same operation using the CMSIS library. First, we enable the clock of the SYSCFG peripheral. This peripheral is needed to
 select EXTI lines.
 
 ```c
 RCC -> APB2ENR |= 0x01;
 ```
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292093/rcc_ap2enr_kbvpob.png" alt="RCC, APB2ENR register" width="400">
 
-![RCC, APB2ENR register](figures/rcc_ap2enr.png){#fig:rcc_ap2enr
-width="100%"}
+<em>RCC, APB2ENR register</em>
 
 We work with SYSCFG EXTICR registers, to be specific with EXTICR2, to connect PB7 to line 7:
 
-![ EXTICR2 register](figures/exitcr2_reg.png){#fig:exitcr2_reg
-width="100%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755292084/exitcr2_reg_yr7lyq.png" alt="EXTICR2 register" width="400">
+
+<em>RCC, EXTICR2 register</em>
 
 In this register, there are three bits to select the input for each line. We need to write '001' to choose Port B (because of PB7):
 
@@ -105,7 +116,9 @@ By default, all the lines of EXTI are disabled. We need to enable Line 7 (PB7) u
 EXTI -> IMR1 |= 1 << BUTTON_Pin_Pos;
 ```
 
-![ IMR1 register](figures/EXTI_IMR1.png){#fig:EXTI_IMR1 width="100%"}
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1755354190/EXTI_IMR1_b9hxy1.png" alt="IMR1 register" width="400">
+
+<em>RCC, IMR1 register</em>
 
 It is necessary to specify the type of edges we are willing to detect: rising (when the state of the pin changes from 0 to 1), falling (when the state of the pin changes from 1 to 0), or both of them. Since we want to capture an event when the button is pressed (falling) and released (rising), we have to enable both triggers. We can do that using RTSR and FTSR registers (page 331):
 
@@ -116,7 +129,7 @@ EXTI -> RTSR1 |= 1 << BUTTON_Pin_Pos;
 EXTI -> FTSR1 |= 1 << BUTTON_Pin_Pos;
 ```
 
-We create a function within main.c and write all the lines. Also we enable the interrupt and set a priority:
+We create a function within main.c and write all the lines. Also, we enable the interrupt and set a priority:
 
 ```c
 void external_it_init()
@@ -147,7 +160,7 @@ void EXTI9_5_IRQHandler() {
        }
       else 
       { 
-         LED2_CONTROL_GPIO_Port -\>BSRR \|= 0x1 << (LED2_CONTROL_Pin_Pos);
+         LED2_CONTROL_GPIO_Port ->BSRR |= 0x1 << (LED2_CONTROL_Pin_Pos);
       }
 }
 ```
