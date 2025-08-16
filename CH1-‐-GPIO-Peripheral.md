@@ -311,7 +311,7 @@ To set  n's bit of the register, we do this operation:
 ```
 
 
-###  GPIO Programming, CMSIS Library
+###  Congfiguring Pins using the CMSIS library and Controlling them
 Finally, we are ready to program the GPIO Peripheral using only the CMSIS library.
 1. First we configure PA9 and PA10 as GPIO output pins:
     ```c
